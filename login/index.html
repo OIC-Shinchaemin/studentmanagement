@@ -18,7 +18,8 @@
   #hint {font-size:13px;color:#735943;margin-bottom:22px}
   header {max-width:440px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px}
   #leave {text-decoration:underline}
-  iframe {display:block;border:0;width:100%;height:calc(100dvh - 54px)}
+  #summary {font-size:13px;font-weight:bold;display:flex;justify-content:space-around;max-width:414px;margin:auto;background:#ffdf87;border-radius:12px;padding:9px}
+  iframe {display:block;border:0;width:100%;height:calc(100dvh - 90px)}
   [hidden] {display:none!important}
 </style>
 <main id="welcome">
@@ -32,9 +33,10 @@
 </main>
 <section id="preview" hidden>
   <header><b>1H ・ サンプルデータ</b><button id="leave">ログアウト</button></header>
-  <iframe title="マイキャンパスの体験版"></iframe>
+  <div id="summary" role="status"></div>
+  <iframe hidden title="マイキャンパスの体験版"></iframe>
 </section>
 <script src="config.js"></script>
 <script src="https://cdn.auth0.com/js/auth0-spa-js/2.0/auth0-spa-js.production.js"></script>
-<script src="login.js"></script>
+<script src="login.js?v=2"></script>
 </html>
