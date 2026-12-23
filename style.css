@@ -1,0 +1,96 @@
+*{box-sizing:border-box}
+body{margin:0;background:#fff9ed;color:#392d2a;font:15px system-ui,sans-serif;letter-spacing:-.4px}
+main{width:min(100%,464px);margin:auto;padding:0 14px 28px}
+nav,#days,.row{display:flex;align-items:center;gap:9px}
+main{padding-top:16px}
+small,#course,.row span{font-size:13px;color:#74635a;font-weight:600;margin-left:auto}
+.card{background:#fffefa;border:2px solid #4c3932;border-radius:22px;overflow:hidden;box-shadow:0 4px #e1ceaf}
+#front:not([hidden]){display:grid;grid-template-columns:43% 1fr;height:100%}
+.profile{display:block;padding:14px clamp(10px,3.5vw,18px);font-size:20px}
+#course{display:block;margin:2px 0 10px}
+#bars label{display:block;font-size:13px;font-weight:700;margin-top:7px}
+#bars b{float:right;font-variant-numeric:tabular-nums}
+progress{display:block;margin-top:3px;width:100%;height:11px;border:1px solid #705749;border-radius:8px;background:#f8eee3;appearance:none;overflow:hidden}
+progress::-webkit-progress-bar{background:#f8eee3}
+progress::-webkit-progress-value{background:var(--fill);border-radius:8px}
+progress::-moz-progress-bar{background:var(--fill);border-radius:8px}
+#room{position:relative;overflow:hidden;border-right:1.5px solid #4c3932;background:#ffedc6}
+#room > svg{position:absolute;top:0;width:100%;height:calc(100% - 46px);user-select:none;touch-action:manipulation}
+.blink,.greeting{opacity:0}
+.animated .breath{transform-origin:768px 760px;animation:breathe 3.6s ease-in-out infinite}
+.animated .blink{animation:blink 4.7s steps(1) infinite}
+.animated .greeting{animation:greet 20s 2s steps(1) infinite}
+.animated .shoulder{transform-origin:837px 651px;animation:lift 20s 2s ease-in-out infinite}
+.animated .forearm{transform-origin:874px 708px;animation:wave 20s 2s ease-in-out infinite}
+.animated .palm{transform-origin:874px 648px;animation:wrist 20s 2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scaleY(1.014)}}
+@keyframes blink{63%{opacity:1}66%{opacity:0}}
+@keyframes greet{
+  0%{opacity:1}
+  13%,100%{opacity:0}
+}
+@keyframes lift{
+  0%,13%,100%{transform:none}
+  3%,10%{transform:rotate(-35deg)}
+  6.5%{transform:rotate(-39deg)}
+}
+/* The elbow travels with the shoulder. Shorten the projected sleeve as it turns forward. */
+@keyframes wave{
+  0%,13%,100%{transform:rotate(243deg) scaleY(.78)}
+  1%,12%{transform:rotate(191deg) scaleY(.78)}
+  2%,11%{transform:rotate(108deg) scaleY(.9)}
+  3%,6.5%,10%{transform:rotate(58deg)}
+  4.75%,8.25%{transform:rotate(30deg)}
+}
+@keyframes wrist{
+  0%,.55%,12.45%,100%{transform:scaleY(0)}
+  1.6%,11.4%{transform:scaleY(.65)}
+  3.25%,6.75%,10%{transform:rotate(10deg)}
+  5%,8.5%{transform:rotate(-12deg)}
+}
+#level{position:absolute;z-index:1;top:9px;left:9px}
+#level{background:#b2eed3;border:1.5px solid;border-radius:12px;padding:3px 9px;font-size:14px}
+.scene{position:relative;height:300px}
+#stats{height:100%;background:#ecfaf3;padding-bottom:36px}
+#stats svg{width:100%;height:100%;font-weight:bold;font-size:13px}
+button{font:inherit;font-weight:750;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+#flip{position:absolute;bottom:0;left:0;width:43%;height:46px;border-top:1.5px solid;background:#ffedc6;font-size:14px}
+#flip[aria-expanded=true]{width:100%}
+nav{margin:20px 0 12px}
+nav button,#days button{flex:1;height:44px;border-radius:14px}
+nav button{display:flex;gap:5px;align-items:center;justify-content:center;padding:0}
+nav button[aria-pressed=true]{background:#ffda80;border:1.5px solid;box-shadow:0 2px #563f32}
+.details{padding:12px 14px}
+#days{gap:4px;border-bottom:1px dashed #cdbca6;padding-bottom:10px}
+#days:empty{display:none}
+#days button[aria-pressed=true]{background:#246656;color:white}
+.row{min-height:62px;gap:12px;font-size:clamp(13px,3.7vw,16px)}
+.row+.row{border-top:1px solid #efe7d9}
+.row:before{content:'';width:6px;height:30px;border-radius:6px;background:var(--color);flex:none}
+.row span{white-space:nowrap;font-size:12px}
+#term:not([hidden]){display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:8px}
+#track{font:inherit;color:#246656;background:#edf8f3;border:1px solid #aecfc4;border-radius:12px;padding:8px}
+.lesson strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.lesson div{flex:1;min-width:0;padding-block:8px}
+.lesson b{display:block;line-height:1.45;overflow-wrap:anywhere}
+.lesson b span{display:inline-block;margin-left:6px;color:#246656;background:#edf8f3;padding:1px 6px;border-radius:6px}
+.lesson b+b{margin-top:4px}
+.row small{display:block;font-size:11px;margin-bottom:3px}
+@media(max-width:360px){.row{gap:6px}.profile{gap:6px;padding:10px}#course{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+  #front,#stats{animation:turn .32s ease-out}
+  @keyframes turn{from{transform:perspective(800px) rotateY(85deg)}}
+}
+#list>button,#list div p{background:#daf4e9;padding:12px;border-radius:16px;margin:4px 4px 4px 0;font-size:14px}
+#list p{line-height:1.6;color:#55483f}
+#list div p:first-child{background:#ffedbe;text-align:right}
+
+#openShop{float:right;display:grid;place-items:center;width:44px;height:44px;background:#fff0c6;border-radius:14px}
+#shop{width:min(310px,85vw);text-align:center;color:inherit;background:#fffaf0;border:2px solid #50312a;border-radius:24px;padding:26px 14px 18px;box-shadow:0 6px #cca778,0 18px 50px #38281e40}
+#shop::backdrop{background:#27181266}
+#shop h2{margin:8px 0}
+#shop p{font-size:14px;margin:8px 0 22px}
+#shop button{width:80%;height:44px;border:1.5px solid;border-radius:14px;background:#ffda80}
+body{font-family:"Hiragino Sans","Yu Gothic UI",Meiryo,system-ui,sans-serif}
+nav button:last-child{flex:1.32}
+@media(max-width:380px){nav{gap:3px}nav button{font-size:13px}.profile strong{font-size:16px}#course{font-size:11px}.row{gap:6px}.details{padding-inline:9px}}
