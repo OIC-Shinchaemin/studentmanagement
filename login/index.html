@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ログイン体験｜マイキャンパス</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  body {background:radial-gradient(#efdfc7 1px,transparent 1px) 0 0/18px 18px,#fff9ed}
+  main {max-width:420px;padding-top:clamp(18px,8vh,90px)}
+  .card {text-align:center}
+  img {width:100%;display:block;border-bottom:2px solid #4c3932}
+  h1 {font-size:24px;margin:18px 0 4px}
+  p {margin:10px 18px;line-height:1.6}
+  #enter {background:#ffcf52;border:2px solid;border-radius:14px;font-size:17px;
+    width:85%;padding:13px;box-shadow:0 3px #503b30;margin:8px auto 12px}
+  #enter:disabled {opacity:.55;cursor:wait}
+  #hint {font-size:13px;color:#735943;margin-bottom:22px}
+  header {max-width:440px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px}
+  #leave {text-decoration:underline}
+  iframe {display:block;border:0;width:100%;height:calc(100dvh - 54px)}
+  [hidden] {display:none!important}
+</style>
+<main id="welcome">
+  <section class="card">
+    <img src="../room.png" alt="">
+    <h1>マイキャンパス</h1>
+    <p id="notice" role="status">ログインの準備をしています…</p>
+    <button id="enter" disabled>ログイン</button>
+    <p id="hint">1H 体験版です。テスト用のアカウントをお使いください。学校のパスワードは入力しないでください。</p>
+  </section>
+</main>
+<section id="preview" hidden>
+  <header><b>1H ・ サンプルデータ</b><button id="leave">ログアウト</button></header>
+  <iframe title="マイキャンパスの体験版"></iframe>
+</section>
+<script src="config.js"></script>
+<script src="https://cdn.auth0.com/js/auth0-spa-js/2.0/auth0-spa-js.production.js"></script>
+<script src="login.js"></script>
+</html>
