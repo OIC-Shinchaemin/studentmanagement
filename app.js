@@ -73,16 +73,13 @@ async function start(){
     el('bars').append(label);
     return {bar,count,value};
   });
-  const previewMotion=new URLSearchParams(location.search).get('motion')==='on';
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  function syncMotion(){
-    document.documentElement.classList.toggle('animated',previewMotion || !reduced.matches);
-  }
-  syncMotion();
-  reduced.addEventListener('change',syncMotion);
+  const motion=new URLSearchParams(location.search).get('motion');
+  const animate=motion==='on' || (motion!=='off' &&
+    (data.demo || !matchMedia('(prefers-reduced-motion: reduce)').matches));
+  document.documentElement.classList.toggle('animated',animate);
   const started=performance.now();
   function fillStats(now){
-    const t=reduced.matches && !previewMotion ? 1 : Math.min(1,Math.max(0,(now-started)/1300));
+    const t=animate ? Math.min(1,Math.max(0,(now-started)/1300)) : 1;
     const fraction=1-(1-t)**3;
     for(const {bar,count,value} of bars){
       bar.value=value*fraction;
