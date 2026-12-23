@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マイキャンパス</title>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="avatar.css">
+<main>
+  <dialog id="shop" aria-labelledby="shopTitle">
+    <svg width="76" height="76" aria-hidden="true"><use href="#store"/></svg>
+    <h2 id="shopTitle">ショップ準備中</h2>
+    <p>アバターの着せ替えアイテムを準備しています。</p>
+    <form method="dialog"><button>閉じる</button></form>
+  </dialog>
+  <section class="card">
+    <div class="scene">
+      <div id="front">
+        <div id="room">
+          <b id="level"></b>
+            <div class="studio">
+              <div class="window"></div>
+              <canvas id="boy" role="img" aria-label="黄色いパーカーを着た男の子の3Dアバター"></canvas>
+            </div>
+        </div>
+        <div class="profile">
+          <button id="openShop" aria-label="ショップ" aria-haspopup="dialog">
+            <svg width="32" height="32" aria-hidden="true">
+              <symbol id="store" viewBox="0 0 36 36">
+                <g stroke="#50312a" stroke-width="2" stroke-linejoin="round">
+                  <rect x="5" y="12" width="26" height="20" rx="3" fill="#ffe194"/>
+                  <path fill="#a4e8db" d="M10 32V21h7v11m4-11h6v6h-6z"/>
+                  <path fill="#ff9275" d="M7 4h22l5 9a4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0Z"/>
+                  <path fill="#fff9dc" d="M13 4h5v9a4 4 0 0 1-8 0zm11 0 2 9a4 4 0 0 1-8 0V4Z"/>
+                </g>
+              </symbol>
+              <use href="#store"/>
+            </svg>
+          </button><strong id="student"></strong><span id="course"></span><div id="bars"></div></div>
+      </div>
+      <div id="stats" hidden></div>
+      <button id="flip" aria-expanded="false" aria-controls="stats">◇ チャート</button>
+    </div>
+  </section>
+  <nav aria-label="学生情報"></nav>
+  <section class="card details">
+    <label id="term">2026年度 後期・1H
+      <select id="track" aria-label="コース">
+        <option>SP1-H</option>
+        <option>GP1</option>
+      </select>
+    </label>
+    <div id="days" aria-label="曜日"></div>
+    <div id="list" aria-live="polite"></div>
+  </section>
+</main>
+<script src="../data.js"></script>
+<script src="../app.js?v=2"></script>
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="avatar/boy.js"></script>
+  <script defer src="avatar/stage.js"></script>
+</html>

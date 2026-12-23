@@ -1,0 +1,29 @@
+#room {
+  position: relative;
+  overflow: hidden;
+  border-right: 1.5px solid #4c3932;
+}
+.studio {
+  position: absolute;
+  inset: 0 0 46px;
+  background:
+    radial-gradient(ellipse 31% 4% at 50% 91%, #97552866 45%, transparent),
+    radial-gradient(ellipse 48% 9% at 50% 91%, #ffdb83 77%, #fff3c1 79% 85%, #f5ae55 87% 96%, transparent),
+    linear-gradient(#afe0cd, #e0f2cc 74%, #b7784a 74% 75%, #efb880 75% 78%, transparent 78%),
+    repeating-linear-gradient(#ffd29b 0 10px, #eaae77 11px 12px);
+}
+.window {
+  position: absolute;
+  inset: 7% 10% 42%;
+  border: 6px solid #ffedcc;
+  border-radius: 48% 48% 6px 6px;
+  box-shadow: 0 0 0 2px #cd9365, 0 6px #a76e44, 0 10px #779e8533;
+  background:
+    linear-gradient(90deg, transparent 48%, #fff2cf 48% 52%, transparent 52%),
+    linear-gradient(transparent 48%, #fff2cf 48% 52%, transparent 52%),
+    radial-gradient(ellipse 34% 28% at 8% 99%, #7dba82 98%, transparent),
+    radial-gradient(ellipse 36% 39% at 94% 99%, #a1d67b 98%, transparent),
+    radial-gradient(ellipse 24% 9% at 82% 33%, white 98%, transparent),
+    linear-gradient(#70c6ff, #f1fcff);
+}
+#boy { position:absolute; inset:0; width:100%; height:100%; touch-action:pan-y; }
