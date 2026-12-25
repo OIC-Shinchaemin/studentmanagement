@@ -1,0 +1,657 @@
+/** @file 화면 폭, 일본어 글꼴, 카드와 버튼의 기본 모양입니다. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fff9ed;
+  color: #392d2a;
+  font:
+    15px system-ui,
+    sans-serif;
+  letter-spacing: -0.4px;
+}
+main {
+  width: min(100%, 464px);
+  margin: auto;
+  padding: 0 14px 28px;
+}
+nav,
+#days,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+main {
+  padding-top: 16px;
+}
+small,
+#course,
+.row span {
+  font-size: 13px;
+  color: #74635a;
+  font-weight: 600;
+  margin-left: auto;
+}
+.card {
+  background: #fffefa;
+  border: 2px solid #4c3932;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 4px #e1ceaf;
+}
+button {
+  font: inherit;
+  font-weight: 750;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body {
+  font-family: 'Hiragino Sans', 'Yu Gothic UI', Meiryo, system-ui, sans-serif;
+}
+
+/** @file 학생 정보와 능력치 표시 */
+#front {
+  display: grid;
+  position: relative;
+  grid-template-columns: 42% minmax(0, 1fr);
+}
+.profile {
+  grid-column: 2;
+  padding: 10px clamp(8px, 3vw, 14px) 14px;
+  overflow-wrap: anywhere;
+}
+#student {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(16px, 4.5vw, 20px);
+}
+#course {
+  display: block;
+  clear: both;
+  white-space: pre-line;
+  line-height: 1.5;
+  margin: 5px 0 8px;
+}
+.abilities {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eadbc9;
+  padding-top: 5px;
+}
+#flip[aria-pressed='true'] {
+  background: #b2eed3;
+  box-shadow: inset 0 0 0 2px #25745e;
+}
+#bars label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 7px;
+}
+#bars b {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+progress {
+  display: block;
+  margin-top: 3px;
+  width: 100%;
+  height: 11px;
+  border: 1px solid #705749;
+  border-radius: 8px;
+  background: #f8eee3;
+  appearance: none;
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: #f8eee3;
+}
+progress::-webkit-progress-value {
+  background: var(--fill);
+  border-radius: 8px;
+}
+progress::-moz-progress-bar {
+  background: var(--fill);
+  border-radius: 8px;
+}
+#level {
+  position: absolute;
+  z-index: 1;
+  top: 9px;
+  left: 9px;
+}
+#level {
+  background: #b2eed3;
+  border: 1.5px solid;
+  border-radius: 12px;
+  padding: 3px 9px;
+  font-size: 14px;
+}
+#bars, #stats {
+  min-height: 190px;
+}
+#bars:not([hidden]) {
+  display: flow-root;
+}
+#stats:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  padding-top: 5px;
+}
+#stats svg {
+  grid-area: 2 / 1 / 3 / 3;
+  width: min(100%, 138px);
+  justify-self: center;
+}
+#stats span:first-of-type {
+  grid-column: span 2;
+}
+#stats span:nth-of-type(2), #stats span:nth-of-type(5) {
+  grid-area: 2 / 2;
+  justify-self: end;
+  align-self: start;
+  margin-top: 6px;
+  background: #fffefaed;
+  border-radius: 6px;
+}
+#stats span:nth-of-type(5) {
+  grid-column: 1;
+  justify-self: start;
+}
+#stats span:nth-of-type(3) {
+  grid-area: 3 / 2;
+}
+#stats span:nth-of-type(4) {
+  grid-area: 3 / 1;
+}
+#stats b {
+  color: #126451;
+}
+#stats span:nth-of-type(2) b, #stats span:nth-of-type(5) b {
+  display: block;
+}
+
+/** @file 미니룸과 호흡, 눈 깜빡임, 손 인사입니다. 인사와 팔 관절의 주기와 지연을 함께 맞춥니다. */
+#room {
+  position: relative;
+  overflow: hidden;
+  border-right: 1.5px solid #4c3932;
+  background: #ffedc6;
+}
+#avatar {
+  position: absolute;
+  inset: 0 0 46px;
+  width: 100%;
+  height: calc(100% - 46px);
+  padding: 0;
+  user-select: none;
+  outline-offset: -4px;
+}
+#avatar > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#level {
+  pointer-events: none;
+}
+#classLabel {
+  position: absolute;
+  inset: auto 0 0;
+  text-align: center;
+  line-height: 44px;
+  height: 46px;
+  border-top: 1.5px solid;
+  font-variant-numeric: tabular-nums;
+}
+.expanded #room {
+  position: absolute;
+  inset: 0;
+  border: 0;
+}
+.expanded #avatar {
+  bottom: 0;
+  height: 100%;
+}
+.expanded .profile {
+  visibility: hidden;
+}
+#closeRoom {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  background: #fff9ed;
+  border: 1.5px solid;
+  border-radius: 50%;
+  font-size: 24px;
+}
+.blink,
+.greeting {
+  opacity: 0;
+}
+.animated .breath {
+  transform-origin: 768px 760px;
+  animation: breathe 3.6s ease-in-out infinite;
+}
+.animated .blink {
+  animation: blink 4.7s steps(1) infinite;
+}
+.animated .greeting {
+  animation: greet 20s 2s steps(1) infinite;
+}
+.animated .shoulder {
+  transform-origin: 837px 651px;
+  animation: lift 20s 2s ease-in-out infinite;
+}
+.animated .forearm {
+  transform-origin: 874px 708px;
+  animation: wave 20s 2s ease-in-out infinite;
+}
+.animated .palm {
+  transform-origin: 874px 648px;
+  animation: wrist 20s 2s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    transform: scaleY(1.014);
+  }
+}
+@keyframes blink {
+  63% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 0;
+  }
+}
+@keyframes greet {
+  0% {
+    opacity: 1;
+  }
+  13%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes lift {
+  0%,
+  13%,
+  100% {
+    transform: none;
+  }
+  3%,
+  10% {
+    transform: rotate(-35deg);
+  }
+  6.5% {
+    transform: rotate(-39deg);
+  }
+}
+/* 팔꿈치는 어깨를 따라 움직이고 앞으로 돌릴 때 소매가 짧아 보이게 합니다. */
+@keyframes wave {
+  0%,
+  13%,
+  100% {
+    transform: rotate(243deg) scaleY(0.78);
+  }
+  1%,
+  12% {
+    transform: rotate(191deg) scaleY(0.78);
+  }
+  2%,
+  11% {
+    transform: rotate(108deg) scaleY(0.9);
+  }
+  3%,
+  6.5%,
+  10% {
+    transform: rotate(58deg);
+  }
+  4.75%,
+  8.25% {
+    transform: rotate(30deg);
+  }
+}
+@keyframes wrist {
+  0%,
+  .55%,
+  12.45%,
+  100% {
+    transform: scaleY(0);
+  }
+  1.6%,
+  11.4% {
+    transform: scaleY(0.65);
+  }
+  3.25%,
+  6.75%,
+  10% {
+    transform: rotate(10deg);
+  }
+  5%,
+  8.5% {
+    transform: rotate(-12deg);
+  }
+}
+
+
+/** @file 하단 탭, 과정 선택, 시간표, 과제와 채팅 말풍선입니다. */
+nav {
+  margin: 20px 0 12px;
+}
+nav button,
+#days button {
+  flex: 1;
+  height: 44px;
+  border-radius: 14px;
+}
+nav button {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+nav button[aria-pressed='true'] {
+  background: #ffda80;
+  border: 1.5px solid;
+  box-shadow: 0 2px #563f32;
+}
+.details {
+  padding: 12px 14px;
+}
+#days {
+  gap: 4px;
+  border-bottom: 1px dashed #cdbca6;
+  padding-bottom: 10px;
+}
+#days:empty {
+  display: none;
+}
+#days button[aria-pressed='true'] {
+  background: #246656;
+  color: white;
+}
+.row {
+  min-height: 62px;
+  gap: 12px;
+  font-size: clamp(13px, 3.7vw, 16px);
+}
+.row + .row {
+  border-top: 1px solid #efe7d9;
+}
+.row:before {
+  content: '';
+  width: 6px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--color);
+  flex: none;
+}
+.row span {
+  white-space: nowrap;
+  font-size: 12px;
+}
+#term:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+#track {
+  font: inherit;
+  color: #246656;
+  background: #edf8f3;
+  border: 1px solid #aecfc4;
+  border-radius: 12px;
+  padding: 8px;
+}
+.lesson strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lesson div {
+  flex: 1;
+  min-width: 0;
+  padding-block: 8px;
+}
+.lesson b {
+  display: block;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.lesson b span {
+  display: inline-block;
+  margin-left: 6px;
+  color: #246656;
+  background: #edf8f3;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+.lesson b + b {
+  margin-top: 4px;
+}
+.row small {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+#list > button,
+#list div p {
+  background: #daf4e9;
+  padding: 12px;
+  border-radius: 16px;
+  margin: 4px 4px 4px 0;
+  font-size: 14px;
+}
+#list p {
+  line-height: 1.6;
+  color: #55483f;
+}
+#list div p:first-child {
+  background: #ffedbe;
+  text-align: right;
+}
+
+nav button:last-child {
+  flex: 1.32;
+}
+
+/** @file 상점 아이콘과 대화상자, 반투명 배경입니다. */
+#openShop {
+  float: right;
+  margin-left: 4px;
+}
+#openShop, #flip {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #fff0c6;
+  border-radius: 14px;
+}
+#shop {
+  width: min(310px, 85vw);
+  text-align: center;
+  color: inherit;
+  background: #fffaf0;
+  border: 2px solid #50312a;
+  border-radius: 24px;
+  padding: 26px 14px 18px;
+  box-shadow:
+    0 6px #cca778,
+    0 18px 50px #38281e40;
+}
+#shop::backdrop {
+  background: #27181266;
+}
+#shop h2 {
+  margin: 8px 0;
+}
+#shop p {
+  font-size: 14px;
+  margin: 8px 0 22px;
+}
+#shop button {
+  width: 80%;
+  height: 44px;
+  border: 1.5px solid;
+  border-radius: 14px;
+  background: #ffda80;
+}
+
+/** @file 좁은 화면에서 간격과 글자 크기를 조정합니다. 마지막에 적용합니다. */
+@media (max-width: 360px) {
+  .row {
+    gap: 6px;
+  }
+}
+@media (max-width: 380px) {
+  nav {
+    gap: 3px;
+  }
+  nav button {
+    font-size: 13px;
+  }
+  #course, #stats:not([hidden]) {
+    font-size: 12px;
+  }
+  .row {
+    gap: 6px;
+  }
+  .details {
+    padding-inline: 9px;
+  }
+}
+
+/* 홈 밖에서는 미니룸을 원형 초상으로 줄여 목록에 공간을 내준다. */
+#compact:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 82px 1fr;
+  place-items: center;
+  margin: 15px 0 0;
+  background: #fff0c6;
+  border: 2px solid #4c3932;
+  border-radius: 20px;
+  box-shadow: 0 4px #e1ceaf;
+}
+#portrait {
+  width: 82px;
+  height: 82px;
+  margin: -8px 0;
+  background: #ffedc6 url('../room.png') center 28% / 345% auto;
+  border: 2px solid #4c3932;
+  border-radius: 50%;
+  box-shadow: 0 3px #d8bc87;
+}
+#today { font-size: 13px; }
+#miniLevel { color: #246656; }
+nav {
+  display: grid;
+  grid-template-columns: 3fr 3fr 4fr 2.6fr 4fr;
+  gap: 3px;
+  margin: 19px 0 12px;
+}
+nav button {
+  font-size: clamp(12px, 3.55vw, 15px);
+  min-width: 0;
+  white-space: nowrap;
+}
+.panelTop, .actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.panelTop { margin-bottom: 10px; }
+.panelTop h2, #editor h2 { font-size: 18px; margin: 0; }
+#addEntry, .actions button {
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1.5px solid #4c3932;
+  background: #ffda80;
+  box-shadow: 0 2px #563f32;
+  padding: 0 14px;
+}
+#addEntry:not([hidden]) {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+#addEntry:active { transform: translateY(2px); box-shadow: none; }
+button:disabled { opacity: .6; cursor: wait; }
+#feedback:not(:empty) {
+  background: #e3f5eb;
+  color: #205b48;
+  padding: 9px 12px;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+#list h3 { font-size: 15px; color: #246656; margin: 8px 0 0; }
+#list h3 button { min-height: 44px; text-align: left; width: 100%; }
+.entry > div, .entry > button {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.entry > button::after { content: '›'; float: right; color: #74635a; }
+.entry input { width: 23px; height: 23px; flex: none; accent-color: #246656; cursor: pointer; }
+.entry.cleared b { text-decoration: line-through; color: #74635a; }
+#editError, #deleteEntry, #loadError, .late { color: #a63227; }
+#retry, #deleteEntry { text-decoration: underline; min-height: 44px; }
+#editor {
+  width: min(400px, 94vw);
+  background: #fffaf0;
+  color: inherit;
+  border: 2px solid #4c3932;
+  border-radius: 22px;
+  padding: 20px;
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+#editor::backdrop { background: #392d2a66; }
+#fields { padding: 0; border: 0; margin: 0; min-width: 0; }
+#fields label { display: block; font-weight: 700; margin-top: 14px; }
+#fields input, #fields select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #967d69;
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+}
+.actions button { flex: 1; padding: 0 4px; }
+#cancelEntry { background: #fffefa; }
+#deleteEntry { margin-top: 12px; width: 100%; }
+@media (max-width: 340px) {
+  nav { gap: 1px; }
+  #editor { padding: 14px; }
+}
+

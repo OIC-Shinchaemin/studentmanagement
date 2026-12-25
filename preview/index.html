@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ja">
+  <!-- @file 앱 실행 파일입니다. 아바타 SVG와 화면 영역, 과정 선택지와 파일 로딩 순서를 정의합니다. -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>マイキャンパス</title>
+  <meta name="robots" content="noindex"><link rel="stylesheet" href="./preview.css">
+  <main>
+    <div style="font-size:12px;margin-bottom:10px">体験版・入力内容は再読み込みでリセットされます。個人情報は入力しないでください。</div>
+    <dialog id="shop" aria-labelledby="shopTitle">
+      <svg width="76" height="76" aria-hidden="true"><use href="#store" /></svg>
+      <h2 id="shopTitle">ショップ準備中</h2>
+      <p>アバターの着せ替えアイテムを準備しています。</p>
+      <form method="dialog"><button>閉じる</button></form>
+    </dialog>
+    <header id="compact" hidden>
+      <b id="today"></b>
+      <button id="portrait" aria-label="ホームに戻る"></button>
+      <strong id="miniLevel"></strong>
+    </header>
+    <section class="card" id="homeCard">
+      <div class="scene">
+        <div id="front">
+          <div id="room">
+            <b id="level"></b>
+            <button id="avatar" aria-label="ミニルームを拡大する" aria-expanded="false"
+              title="ダブルクリックまたはダブルタップでミニルームを拡大・縮小">
+            <svg
+              viewBox="0 0 1536 1024"
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+              aria-label="黄色いパーカーと双葉の髪飾りをつけたアバター"
+            >
+              <defs>
+                <image id="illustration" href="../room.png" width="1536" height="1024" />
+                <clipPath id="upper">
+                  <path
+                    d="M480 206H995V410L1032 440V510L994 575 924 623 875 625 920 686V762H610V625L483 555Z"
+                  />
+                </clipPath>
+                <linearGradient id="sleeve" x2="0" y2="1">
+                  <stop stop-color="#ffe793" />
+                  <stop offset=".72" stop-color="#ffca63" />
+                  <stop offset="1" stop-color="#f29a36" />
+                </linearGradient>
+              </defs>
+              <use href="#illustration" />
+              <g class="breath">
+                <use href="#illustration" clip-path="url(#upper)" />
+                <g class="blink">
+                  <path
+                    fill="#ffe0c2"
+                    d="M641 490Q648 440 714 449L727 461V535H655ZM810 459Q850 429 889 484V520L878 535H810Z"
+                  />
+                  <path
+                    d="M656 508Q686 476 715 506M821 506Q851 476 881 508"
+                    fill="none"
+                    stroke="#49211a"
+                    stroke-width="14"
+                    stroke-linecap="round"
+                  />
+                </g>
+                <g
+                  class="greeting"
+                  stroke="#502312"
+                  stroke-width="9"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <!-- 옆 벽과 후드 그림으로 주머니에 넣은 소매를 가립니다. -->
+                  <svg
+                    x="878"
+                    y="630"
+                    width="42"
+                    height="131"
+                    viewBox="930 630 42 131"
+                    overflow="hidden"
+                  >
+                    <use href="#illustration" />
+                  </svg>
+                  <path
+                    fill="url(#sleeve)"
+                    stroke="none"
+                    d="M808 653L855 627 884 651V754H848L808 707Z"
+                  />
+                  <path fill="none" d="M866 642Q889 674 885 764" />
+                  <path
+                    fill="#ffbf56"
+                    stroke="#a14a1d"
+                    stroke-width="6"
+                    d="M804 709H818L851 766H824"
+                  />
+                  <g class="shoulder">
+                    <path
+                      fill="url(#sleeve)"
+                      d="M830 636Q851 615 873 640L909 685Q924 716 895 741Q862 757 845 722L825 682"
+                    />
+                    <g class="forearm">
+                      <g class="palm">
+                        <path
+                          fill="#ffdaa9"
+                          d="M854 653L837 625Q827 606 840 604Q847 603 853 615V585Q855 572 867 581Q875 564 886 580Q903 572 905 596V614Q905 630 892 651Z"
+                        />
+                        <path
+                          fill="none"
+                          stroke="#ed9868"
+                          stroke-width="6"
+                          d="M853 618Q865 615 869 629"
+                        />
+                      </g>
+                      <path fill="#ffb446" d="M846 660V642H900V661Z" />
+                      <path
+                        fill="url(#sleeve)"
+                        d="M834 711Q828 680 838 655L906 655Q921 689 912 717Q905 748 874 749Q845 748 834 723"
+                      />
+                      <path
+                        fill="none"
+                        stroke="#ffec99"
+                        stroke-width="9"
+                        d="M846 689L849 668H883"
+                      />
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg>
+            </button>
+            <strong id="classLabel"></strong>
+            <button id="closeRoom" aria-label="ミニルームを閉じる" hidden>×</button>
+          </div>
+          <div class="profile" id="profile">
+            <button id="openShop" aria-label="ショップ" aria-haspopup="dialog">
+              <svg width="32" height="32" aria-hidden="true">
+                <symbol id="store" viewBox="0 0 36 36">
+                  <g stroke="#50312a" stroke-width="2" stroke-linejoin="round">
+                    <rect x="5" y="12" width="26" height="20" rx="3" fill="#ffe194" />
+                    <path fill="#a4e8db" d="M10 32V21h7v11m4-11h6v6h-6z" />
+                    <path
+                      fill="#ff9275"
+                      d="M7 4h22l5 9a4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0Z"
+                    />
+                    <path fill="#fff9dc" d="M13 4h5v9a4 4 0 0 1-8 0zm11 0 2 9a4 4 0 0 1-8 0V4Z" />
+                  </g>
+                </symbol>
+                <use href="#store" />
+              </svg></button
+            ><strong id="student"></strong><span id="course"></span>
+            <div class="abilities">
+              <strong>能力値</strong>
+              <button id="flip" aria-label="能力値をレーダーチャートで表示" aria-pressed="false"
+                aria-controls="bars stats" title="レーダーチャートに切り替える">
+                <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"
+                  stroke="#50312a" stroke-width="2" stroke-linejoin="round">
+                  <path fill="#fff9dc" d="M18 2 34 14 28 33H8L2 14Z"/>
+                  <path fill="none" stroke-width="1" d="M18 2V19L2 14M34 14 18 19 8 33M18 19 28 33"/>
+                  <path fill="#78decb" d="M18 8 27 16 25 29 13 26 6 15Z"/>
+                  <circle fill="#ff9275" cx="18" cy="8" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <div id="bars"></div>
+            <div id="stats" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav aria-label="メインメニュー"></nav>
+    <section class="card details">
+      <div class="panelTop">
+        <h2 id="panelTitle">今日のまとめ</h2>
+        <button id="addEntry" disabled aria-haspopup="dialog" aria-controls="editor"
+          aria-label="クエストや予定を追加" title="クエストや予定を追加">
+          <svg width="27" height="27" viewBox="0 0 28 28" aria-hidden="true"
+            stroke="#4c3932" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path fill="#fffaf0" d="M3 25l2-7L17 6l5 5-12 12z"/>
+            <path fill="#ffb943" d="M5 18L17 6l5 5-12 12z"/>
+            <path fill="#ff9383" d="M17 6l2.5-2.5a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L22 11z"/>
+            <path d="M4 22l2 2"/>
+          </svg>
+        </button>
+      </div>
+      <div id="loadError" role="alert" hidden>データを読み込めませんでした。
+        <button id="retry">もう一度読み込む</button>
+      </div>
+      <div id="feedback" role="status"></div>
+      <label id="term" hidden
+        >体験版の時間割
+        <select id="track" aria-label="コース">
+          <option>体験コースB</option>
+          <option>体験コースA</option>
+        </select>
+      </label>
+      <div id="days" aria-label="曜日"></div>
+      <div id="list" aria-live="polite"></div>
+    </section>
+    <dialog id="editor" aria-labelledby="editTitle">
+      <form id="entryForm">
+        <h2 id="editTitle">新しく追加</h2>
+        <fieldset id="fields">
+          <label>種類
+            <select id="kind">
+              <option value="task">クエスト（やること）</option>
+              <option value="event">予定</option>
+            </select>
+          </label>
+          <label>タイトル（必須）
+            <input id="entryTitle" maxlength="80" required autofocus />
+          </label>
+          <label><span id="dayLabel"></span>
+            <input id="entryDay" type="date" max="9999-12-31" />
+          </label>
+          <label>時刻（任意）
+            <input id="entryTime" type="time" />
+          </label>
+        </fieldset>
+        <p id="editError" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="cancelEntry">キャンセル</button>
+          <button type="submit" id="saveEntry">追加する</button>
+        </div>
+        <button type="button" id="deleteEntry" hidden>削除する</button>
+      </form>
+    </dialog>
+  </main>
+  <!-- 직접 열기 지원을 위해 일반 스크립트를 순서대로 읽습니다. -->
+  <script src="./preview.js"></script>
+</html>
+
