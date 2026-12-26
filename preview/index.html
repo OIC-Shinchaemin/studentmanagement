@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>マイキャンパス</title>
-  <meta name="robots" content="noindex"><link rel="stylesheet" href="./preview.css?v=41e6d40674">
+  <meta name="robots" content="noindex"><link rel="stylesheet" href="./preview.css?v=7039ea8e31">
   <main>
     <div style="font-size:12px;margin-bottom:10px">体験版・入力内容は再読み込みでリセットされます。個人情報は入力しないでください。</div>
     <dialog id="shop" aria-labelledby="shopTitle">
@@ -196,6 +196,11 @@
       </div>
     </section>
     <nav aria-label="メインメニュー"></nav>
+    <section id="growth" aria-label="レベルと経験値" hidden>
+      <strong id="growthLevel"></strong>
+      <span id="xpLabel"></span>
+      <progress id="xpBar" aria-label="次のレベルまでの進み具合"></progress>
+    </section>
     <section class="card details">
       <div class="panelTop">
         <h2 id="panelTitle">今日のまとめ</h2>
@@ -243,6 +248,11 @@
           <label>時刻（任意）
             <input id="entryTime" type="time" />
           </label>
+          <div id="rewards" hidden>
+            <label>経験値（XP）<input id="rewardXP" type="number" inputmode="numeric" min="0" required /></label>
+            <label>上げる能力<select id="rewardStat"></select></label>
+            <label>上昇値<input id="rewardGain" type="number" inputmode="numeric" min="0" max="100" required /></label>
+          </div>
         </fieldset>
         <p id="editError" role="alert"></p>
         <div class="actions">
@@ -254,6 +264,6 @@
     </dialog>
   </main>
   <!-- 직접 열기 지원을 위해 일반 스크립트를 순서대로 읽습니다. -->
-  <script src="./preview.js?v=346937b1a9"></script>
+  <script src="./preview.js?v=5a339ed0af"></script>
 </html>
 

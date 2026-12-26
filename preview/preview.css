@@ -754,3 +754,40 @@ button:disabled { opacity: .6; cursor: wait; }
   border: 0;
 }
 .retro .expanded .profile { display: none; }
+
+/** @file 경험치 막대, 퀘스트 보상 입력란과 레벨업 알림을 꾸밉니다. */
+#growth:not([hidden]) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  align-items: center;
+  margin: 0 5px 14px;
+  color: #205b48;
+  font-weight: 800;
+  font-size: 14px;
+}
+#xpLabel { text-align: right; font-variant-numeric: tabular-nums; }
+#xpBar { grid-column: 1 / -1; --fill: #49baa1; margin: 0; }
+.entry .reward { color: #206650; margin: 4px 0 0; }
+#rewards:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 10px;
+}
+#rewards label { min-width: 0; }
+#rewards label:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+#feedback { white-space: pre-line; }
+#feedback.levelUp:not(:empty) {
+  background: #ffedb2;
+  color: #593923;
+  border: 2px solid #c38b2f;
+  font-weight: 800;
+  line-height: 1.7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #feedback.levelUp { animation: celebrate .36s ease-out; }
+  @keyframes celebrate {
+    from { transform: translateY(5px) scale(.96); }
+    65% { transform: scale(1.02); }
+  }
+}

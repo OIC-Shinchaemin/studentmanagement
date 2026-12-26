@@ -1,3 +1,14 @@
+/** @file 체험판의 레벨 기준과 퀘스트별 임시 보상을 설정합니다. */
+const growthRules = {
+  startLevel: 1,
+  xpPerLevel: 100,
+  maxReward: 9999,
+  defaultReward: { xp: 20, stat: '自己管理', gain: 1 },
+  samples: {
+    collision: { xp: 60, stat: 'プログラミング', gain: 3 },
+    video: { xp: 40, stat: 'デザイン', gain: 2 },
+  },
+};
 const previewMode = true;
 async function loadDashboard() {
   const subjects = [
@@ -12,7 +23,7 @@ async function loadDashboard() {
     if (i !== 1) return [entry];
     return [{...entry,track:'体験コースA'},{...entry,track:'体験コースB',name:'デザイン演習',room:'アトリエ'}];
   }));
-  return {demo:true, level:7, week, stats:[['プログラミング',80],['デザイン',65],['企画力',55],['協調性',90],['自己管理',70]]};
+  return {demo:true, level:growthRules.startLevel, week, stats:[['プログラミング',80],['デザイン',65],['企画力',55],['協調性',90],['自己管理',70]]};
 }
 async function plannerRequest(change) { return previewRecords(change); }
 ;/** @file 여러 화면에서 공통으로 사용하는 HTML 요소 생성과 버튼 처리입니다. */
@@ -105,7 +116,18 @@ function renderProfile(data, profile) {
   el('classLabel').textContent = profile.classNumber;
   el('course').textContent = [profile.department, profile.specialization].filter(Boolean).join('\n');
   if (data.demo) document.title += '（プレビュー版）';
-  const bars = data.stats.map(([name, value], i) => {
+  const animate = motionEnabled(data.demo);
+  document.documentElement.classList.toggle('animated', animate);
+  renderStats(data.stats, animate);
+  bindChart();
+  bindRoom();
+}
+
+/** 능력치가 바뀌면 기존 애니메이션을 중단하고 막대와 차트를 함께 갱신합니다. */
+function renderStats(stats, animate = false) {
+  el('bars').replaceChildren();
+  el('stats').replaceChildren();
+  const bars = stats.map(([name, value], i) => {
     const label = make('label', name);
     const bar = make('progress', '');
     bar.max = 100;
@@ -116,11 +138,10 @@ function renderProfile(data, profile) {
     el('bars').append(label);
     return { bar, count, value };
   });
-  const animate = motionEnabled(data.demo);
-  document.documentElement.classList.toggle('animated', animate);
   const started = performance.now();
   /** 1.3초 동안 점점 느리게 막대와 숫자를 올립니다. */
   function fillStats(now) {
+    if (!bars[0]?.bar.isConnected) return;
     const t = animate ? Math.min(1, Math.max(0, (now - started) / 1300)) : 1;
     const fraction = 1 - (1 - t) ** 3;
     for (const { bar, count, value } of bars) {
@@ -130,9 +151,7 @@ function renderProfile(data, profile) {
     if (t < 1) requestAnimationFrame(fillStats);
   }
   fillStats(started);
-  radar(data.stats);
-  bindChart();
-  bindRoom();
+  radar(stats);
 }
 
 /** 포인터는 연속 두 번, 키보드와 보조 기술은 한 번으로 전환합니다. */
@@ -215,8 +234,8 @@ function createSchedule(week) {
     if (!items) {
       const day = plannerDate();
       items = [
-        { id: nextId++, kind: 'task', title: 'ジャンプの当たり判定を直す', day, at: '13:00', done: false },
-        { id: nextId++, kind: 'task', title: '発表用の動画を撮る', day, at: '14:00', done: false },
+        { id: nextId++, kind: 'task', title: 'ジャンプの当たり判定を直す', day, at: '13:00', done: false, reward: growthRules.samples.collision },
+        { id: nextId++, kind: 'task', title: '発表用の動画を撮る', day, at: '14:00', done: false, reward: growthRules.samples.video },
         { id: nextId++, kind: 'event', title: '作品発表会（第2実習室）', day, at: '15:00', done: false },
       ];
     }
@@ -227,8 +246,12 @@ function createSchedule(week) {
       if (action !== 'add' && !target) {
         throw Error('記録が見つかりません。再読み込みしてください。');
       }
-      if (action === 'add') items.push({ id: nextId++, kind, title, day, at, done: false });
-      if (action === 'edit') Object.assign(target, { title, day, at });
+      const fields = { title, day, at };
+      if ((target?.kind ?? kind) === 'task' && (action === 'add' || action === 'edit')) {
+        fields.reward = change.reward ?? target?.reward ?? growthRules.defaultReward;
+      }
+      if (action === 'add') items.push({ id: nextId++, kind, ...fields, done: false });
+      if (action === 'edit') Object.assign(target, fields);
       if (action === 'check') target.done = done;
       if (action === 'delete') items = items.filter(item => item.id !== id);
     }
@@ -237,6 +260,45 @@ function createSchedule(week) {
       (a.at || '24:00').localeCompare(b.at || '24:00') || a.id - b.id);
   };
 })();
+
+;/** @file 완료된 체험판 퀘스트로 레벨과 능력치를 계산하고 변화를 표시합니다. */
+/** 완료 기록에서 매번 다시 계산해 취소, 편집, 삭제 시 보상이 중복되지 않게 합니다. */
+function calculateGrowth(entries, data) {
+  let total = 0;
+  const values = new Map(data.stats);
+  for (const { kind, done, reward } of entries) {
+    if (kind !== 'task' || !done || !reward) continue;
+    total += reward.xp;
+    values.set(reward.stat, Math.min(100, values.get(reward.stat) + reward.gain));
+  }
+  const level = data.level + Math.floor(total / growthRules.xpPerLevel);
+  return { level, total, stats: [...values] };
+}
+
+/** 홈과 퀘스트에서 경험치를 표시하고 실제 증감량을 일본어로 안내합니다. */
+function displayGrowth(current, previous) {
+  const { level, total, stats } = current;
+  const goal = growthRules.xpPerLevel;
+  const xp = total % goal;
+  const label = 'Lv. ' + level;
+  for (const id of ['level', 'miniLevel']) el(id).textContent = label;
+  el('growthLevel').textContent = 'Lv. ' + (level + 1) + ' まであと ' + (goal - xp) + ' XP';
+  el('xpBar').max = goal;
+  el('xpBar').value = xp;
+  el('xpLabel').textContent = xp + ' / ' + goal + ' XP';
+  if (!previous) return '';
+  const changes = [];
+  const signed = n => (n > 0 ? '+' : '') + n;
+  if (total !== previous.total) changes.push(signed(total - previous.total) + ' XP');
+  stats.forEach(([name, value], i) => {
+    const delta = value - previous.stats[i][1];
+    if (delta) changes.push(name + ' ' + signed(delta));
+  });
+  if (changes.length) renderStats(stats);
+  if (level > previous.level) changes.unshift('★ レベルアップ！ ' + label);
+  if (level < previous.level) changes.unshift(label + ' に戻りました');
+  return changes.join('　');
+}
 
 ;/** 기기의 현지 날짜를 연월일 순으로 반환합니다. */
 function plannerDate() {
@@ -255,19 +317,26 @@ function entryDate(item) {
 }
 
 /** 새 항목과 기존 항목 편집을 같은 창에서 처리한다. */
-function bindEditor(save) {
+function bindEditor(save, stats) {
   const dialog = el('editor');
   const form = el('entryForm');
   const kind = el('kind');
   const title = el('entryTitle');
   const day = el('entryDay');
   const at = el('entryTime');
+  const xp = el('rewardXP');
+  const stat = el('rewardStat');
+  const gain = el('rewardGain');
+  xp.max = growthRules.maxReward;
+  for (const [name] of stats) stat.add(new Option(name, name));
   let editing = null;
   let saving = false;
 
   /** 종류와 시간에 따라 날짜의 필수 여부를 바꿉니다. */
   function updateFields() {
     const event = kind.value === 'event';
+    el('rewards').hidden = !previewMode || event;
+    for (const field of [xp, stat, gain]) field.disabled = !previewMode || event;
     day.required = event || !!at.value;
     el('dayLabel').textContent = (event ? '日付' : '締切日') + (day.required ? '（必須）' : '（任意）');
     title.placeholder = event ? '例：作品発表会' : '例：ジャンプの判定を直す';
@@ -294,6 +363,7 @@ function bindEditor(save) {
       saving = false;
       for (const field of form.elements) field.disabled = false;
       kind.disabled = !!editing;
+      updateFields();
     }
   }
   form.onsubmit = event => {
@@ -306,6 +376,9 @@ function bindEditor(save) {
     submit({
       action: editing ? 'edit' : 'add', id: editing?.id, kind: kind.value,
       title: title.value.trim(), day: day.value, at: at.value,
+      ...(previewMode && kind.value === 'task' && {
+        reward: { xp: xp.valueAsNumber, stat: stat.value, gain: gain.valueAsNumber },
+      }),
     });
   };
   el('deleteEntry').onclick = () => {
@@ -320,6 +393,10 @@ function bindEditor(save) {
     title.value = item?.title ?? '';
     day.value = item?.day ?? (kind.value === 'event' ? plannerDate() : '');
     at.value = item?.at ?? '';
+    const reward = item?.reward ?? growthRules.defaultReward;
+    xp.value = reward.xp;
+    stat.value = reward.stat;
+    gain.value = reward.gain;
     el('editError').textContent = '';
     el('editTitle').textContent = item ? '記録を編集' : '新しく追加';
     el('saveEntry').textContent = item ? '保存する' : '追加する';
@@ -347,11 +424,13 @@ function setupTabs(data) {
   let active = 0;
   let entries = null;
   let busy = false;
+  let growth = null;
 
   /** 저장 결과에 맞춰 안내 문구와 오류 색을 함께 갱신합니다. */
   function showFeedback(message, failed = false) {
     const feedback = el('feedback');
     feedback.classList.toggle('error', failed);
+    feedback.classList.remove('levelUp');
     feedback.textContent = message;
   }
 
@@ -385,8 +464,17 @@ function setupTabs(data) {
     const date = make('small', (item.done ? 'クリア済み · ' : late ? '期限切れ · ' : '') + entryDate(item));
     if (late) date.className = 'late';
     body.append(date, make('b', item.title));
+    let rewardLabel = '';
+    if (previewMode && task && item.reward) {
+      const { xp, stat, gain } = item.reward;
+      rewardLabel = xp + ' XP　' + stat + ' +' + gain;
+      const bonus = make('small', rewardLabel);
+      bonus.className = 'reward';
+      body.append(bonus);
+    }
     if (editable) {
-      body.setAttribute('aria-label', item.title + 'を編集　' + date.textContent);
+      body.setAttribute('aria-label', item.title + 'を編集　' + date.textContent +
+        (rewardLabel ? '　' + rewardLabel : ''));
       body.onclick = () => { if (!busy) edit(item.kind, item); };
     }
     line.append(body);
@@ -463,6 +551,7 @@ function setupTabs(data) {
     buttons(nav, labels, active, tab);
     el('days').replaceChildren();
     el('term').hidden = active !== 1;
+    el('growth').hidden = !previewMode || (active !== 0 && active !== 2);
     render();
   }
 
@@ -475,15 +564,20 @@ function setupTabs(data) {
       entries = await plannerRequest(change);
       render();
       const type = change.kind === 'event' ? '予定' : 'クエスト';
-      showFeedback(change.action === 'add' ? type + 'を追加しました。'
+      const message = change.action === 'add' ? type + 'を追加しました。'
         : change.action === 'delete' ? '削除しました。'
-        : change.action === 'check' && change.done ? 'クエストクリア！' : '更新しました。');
+        : change.action === 'check' && change.done ? 'クエストクリア！' : '更新しました。';
+      const previous = growth;
+      if (previewMode) growth = calculateGrowth(entries, data);
+      const bonus = growth ? displayGrowth(growth, previous) : '';
+      showFeedback(bonus ? message + '\n' + bonus : message);
+      if (previous && growth.level > previous.level) el('feedback').classList.add('levelUp');
     } finally {
       busy = false;
       el('addEntry').disabled = false;
     }
   }
-  const edit = bindEditor(save);
+  const edit = bindEditor(save, data.stats);
   el('addEntry').onclick = () => edit(active === 3 ? 'event' : 'task');
   el('portrait').onclick = () => { tab(0); nav.children[0].focus(); };
   /** 기록을 처음 불러오거나 실패한 조회를 재시도합니다. */
@@ -491,6 +585,10 @@ function setupTabs(data) {
     el('loadError').hidden = true;
     try {
       entries = await plannerRequest();
+      if (previewMode) {
+        growth = calculateGrowth(entries, data);
+        displayGrowth(growth);
+      }
       el('addEntry').disabled = false;
     } catch {
       el('loadError').hidden = false;
