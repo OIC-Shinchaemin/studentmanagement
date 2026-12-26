@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>マイキャンパス</title>
-  <meta name="robots" content="noindex"><link rel="stylesheet" href="./preview.css">
+  <meta name="robots" content="noindex"><link rel="stylesheet" href="./preview.css?v=41e6d40674">
   <main>
     <div style="font-size:12px;margin-bottom:10px">体験版・入力内容は再読み込みでリセットされます。個人情報は入力しないでください。</div>
     <dialog id="shop" aria-labelledby="shopTitle">
@@ -15,7 +15,38 @@
     </dialog>
     <header id="compact" hidden>
       <b id="today"></b>
-      <button id="portrait" aria-label="ホームに戻る"></button>
+      <button id="portrait" aria-label="ホームに戻る">
+        <svg viewBox="440 165 640 560" aria-hidden="true">
+          <!-- 원은 뒷면에 두고, 미니룸 원본에서 머리 윤곽만 앞에 겹친다. -->
+          <circle cx="760" cy="485" r="211" fill="#dfbe7e"/>
+          <circle cx="760" cy="468" r="211" fill="#b2ead9" stroke="#4c3932" stroke-width="12"/>
+          <circle cx="760" cy="468" r="196" fill="none" stroke="#fffefa" stroke-width="10"/>
+          <defs>
+            <clipPath id="portraitHead">
+              <path clip-rule="evenodd" d="
+                M684 238 Q715 195 776 237 Q811 222 858 249
+                Q919 274 950 332 Q990 364 983 416 L979 429
+                Q999 459 1027 447 Q1031 469 999 478
+                Q1047 548 969 568 Q958 602 928 601 L934 584
+                Q910 616 884 612 L889 604 L870 612 L857 581
+                Q771 585 680 580 L660 617 L632 606 L641 617
+                Q606 617 600 595 L607 612 Q574 610 552 577
+                L562 594 Q532 599 523 569 Q479 553 503 507
+                L516 492 Q476 479 512 427 L529 408 L543 370
+                Q512 300 600 287 Q642 246 684 238 Z
+                M707 231 Q730 215 754 232 Z
+                M548 359 Q535 314 591 297 Z
+                M512 477 Q506 460 529 444 L521 483 Z
+                M512 543 L520 530 L518 559 Z
+                M987 518 Q1001 540 981 550 Z
+                M965 382 L972 403 L970 388 Z"/>
+            </clipPath>
+          </defs>
+          <g class="head">
+            <image href="../room.png" width="1536" height="1024" clip-path="url(#portraitHead)"/>
+          </g>
+        </svg>
+      </button>
       <strong id="miniLevel"></strong>
     </header>
     <section class="card" id="homeCard">
@@ -223,6 +254,6 @@
     </dialog>
   </main>
   <!-- 직접 열기 지원을 위해 일반 스크립트를 순서대로 읽습니다. -->
-  <script src="./preview.js"></script>
+  <script src="./preview.js?v=346937b1a9"></script>
 </html>
 

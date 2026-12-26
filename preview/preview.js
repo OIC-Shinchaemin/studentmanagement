@@ -42,15 +42,18 @@ function buttons(parent, labels, active, choose) {
 }
 
 ;/** @file 프로필 안에서 능력치 표시만 전환합니다. */
+/** 능력치를 레이더 차트와 수치로 표시합니다. */
 function radar(stats) {
   const chart = el('stats');
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '-54 -54 108 100');
   svg.setAttribute('aria-hidden', 'true');
+  /** 항목 번호와 반지름을 화면 좌표로 변환합니다. */
   function point(i, radius) {
     const angle = (i * 2 * Math.PI) / stats.length;
     return [radius * Math.sin(angle), -radius * Math.cos(angle)];
   }
+  /** 반지름이 있으면 눈금을, 없으면 실제 점수를 연결합니다. */
   function polygon(radius, fill, stroke) {
     const shape = document.createElementNS(svg.namespaceURI, 'polygon');
     shape.setAttribute('points', stats.map(([, value], i) => point(i, radius ?? value / 2)).join(' '));
@@ -68,6 +71,7 @@ function radar(stats) {
   });
 }
 
+/** 막대와 레이더 차트의 표시를 전환합니다. */
 function bindChart() {
   const button = el('flip');
   button.onclick = () => {
@@ -90,6 +94,12 @@ function motionEnabled(demo) {
 }
 /** 학생 정보와 막대를 만들고 차트 전환을 연결합니다. */
 function renderProfile(data, profile) {
+  if (previewMode && new URLSearchParams(location.search).get('design') === 'retro') {
+    document.documentElement.classList.add('retro');
+    el('avatar').replaceChildren();
+    el('avatar').setAttribute('aria-description', '赤い帽子をかぶったアバターと、おもちゃが並ぶ部屋');
+    el('portrait').replaceChildren();
+  }
   el('level').textContent = 'Lv. ' + data.level;
   el('student').textContent = profile.name;
   el('classLabel').textContent = profile.classNumber;
@@ -130,6 +140,7 @@ function bindRoom() {
   const avatar = el('avatar');
   const close = el('closeRoom');
   let lastTap = -Infinity;
+  /** 미니룸의 확대 상태와 키보드 초점을 맞춥니다. */
   function expand(open) {
     lastTap = -Infinity;
     el('front').classList.toggle('expanded', open);
@@ -165,11 +176,13 @@ function lessonRow(lesson) {
   const period = make('strong', lesson.period + '限');
   period.append(make('small', lesson.time));
   const title = make('div', '');
-  const rooms = detail.split('／');
+  // 교실이 빠져도 다른 수업의 교실을 대신 표시하지 않습니다.
+  const rooms = (detail ?? '').split('／');
   const names = label.split('／');
   names.forEach((name, i) => {
     const line = make('b', name);
-    line.append(make('span', names.length === 1 ? detail : rooms[i]));
+    const room = names.length === 1 ? detail : rooms[i];
+    if (room) line.append(make('span', room));
     title.append(line);
   });
   item.classList.add('lesson');
@@ -210,6 +223,10 @@ function createSchedule(week) {
     if (change) {
       const { action, id, kind, title, day, at, done } = change;
       const target = items.find(item => item.id === id);
+      // 사라진 기록을 성공으로 표시하지 않도록 계정 모드와 같은 오류를 전달합니다.
+      if (action !== 'add' && !target) {
+        throw Error('記録が見つかりません。再読み込みしてください。');
+      }
       if (action === 'add') items.push({ id: nextId++, kind, title, day, at, done: false });
       if (action === 'edit') Object.assign(target, { title, day, at });
       if (action === 'check') target.done = done;
@@ -221,12 +238,14 @@ function createSchedule(week) {
   };
 })();
 
-;function plannerDate() {
+;/** 기기의 현지 날짜를 연월일 순으로 반환합니다. */
+function plannerDate() {
   const now = new Date();
   return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'),
     String(now.getDate()).padStart(2, '0')].join('-');
 }
 
+/** 오늘 여부와 연도에 따라 날짜와 시간을 표시합니다. */
 function entryDate(item) {
   if (!item.day) return '締切なし';
   const [year, month, day] = item.day.split('-');
@@ -246,6 +265,7 @@ function bindEditor(save) {
   let editing = null;
   let saving = false;
 
+  /** 종류와 시간에 따라 날짜의 필수 여부를 바꿉니다. */
   function updateFields() {
     const event = kind.value === 'event';
     day.required = event || !!at.value;
@@ -258,6 +278,7 @@ function bindEditor(save) {
   el('cancelEntry').onclick = () => dialog.close();
   dialog.oncancel = event => { if (saving) event.preventDefault(); };
 
+  /** 저장 중 중복 제출을 막고 실패하면 편집 창에 알립니다. */
   async function submit(change) {
     if (saving) return;
     saving = true;
@@ -327,6 +348,14 @@ function setupTabs(data) {
   let entries = null;
   let busy = false;
 
+  /** 저장 결과에 맞춰 안내 문구와 오류 색을 함께 갱신합니다. */
+  function showFeedback(message, failed = false) {
+    const feedback = el('feedback');
+    feedback.classList.toggle('error', failed);
+    feedback.textContent = message;
+  }
+
+  /** 홈 요약 또는 편집 가능한 기록 행을 만듭니다. */
   function row(item, editable) {
     const task = item.kind === 'task';
     const line = createRow(task ? (item.done ? 2 : 0) : 1);
@@ -344,8 +373,8 @@ function setupTabs(data) {
         try {
           await save({ action: 'check', id: item.id, done: next });
           if (active === 2) el('check-' + item.id)?.focus({ preventScroll: true });
-        } catch (error) {
-          el('feedback').textContent = '更新できませんでした。ページを再読み込みしてください。';
+        } catch {
+          showFeedback('更新できませんでした。ページを再読み込みしてください。', true);
         }
       };
       box.id = 'check-' + item.id;
@@ -364,6 +393,7 @@ function setupTabs(data) {
     return line;
   }
 
+  /** 관련 탭으로 가는 버튼과 최대 두 건의 기록을 표시합니다. */
   function summary(label, target, items, empty) {
     const heading = make('h3');
     const link = make('button', label + '　›');
@@ -374,6 +404,7 @@ function setupTabs(data) {
     for (const item of items.slice(0, 2)) list.append(row(item, false));
   }
 
+  /** 선택한 탭의 제목과 목록을 다시 그립니다. */
   function render() {
     list.replaceChildren();
     el('panelTitle').textContent = active === 0 ? '今日のまとめ' : labels[active];
@@ -417,6 +448,7 @@ function setupTabs(data) {
     }
   }
 
+  /** 탭에 맞춰 초상, 추가 버튼과 시간표 선택 영역을 전환합니다. */
   function tab(index) {
     active = index;
     el('addEntry').hidden = index === 1 || index === 4;
@@ -427,13 +459,14 @@ function setupTabs(data) {
       month: 'numeric', day: 'numeric', weekday: 'short',
     }).format(new Date());
     el('miniLevel').textContent = el('level').textContent;
-    el('feedback').textContent = '';
+    showFeedback('');
     buttons(nav, labels, active, tab);
     el('days').replaceChildren();
     el('term').hidden = active !== 1;
     render();
   }
 
+  /** 기록을 변경하고 목록과 저장 결과를 갱신합니다. */
   async function save(change) {
     if (busy) throw Error('更新が終わるまでお待ちください。');
     busy = true;
@@ -442,9 +475,9 @@ function setupTabs(data) {
       entries = await plannerRequest(change);
       render();
       const type = change.kind === 'event' ? '予定' : 'クエスト';
-      el('feedback').textContent = change.action === 'add' ? type + 'を追加しました。'
+      showFeedback(change.action === 'add' ? type + 'を追加しました。'
         : change.action === 'delete' ? '削除しました。'
-        : change.action === 'check' && change.done ? 'クエストクリア！' : '更新しました。';
+        : change.action === 'check' && change.done ? 'クエストクリア！' : '更新しました。');
     } finally {
       busy = false;
       el('addEntry').disabled = false;
@@ -453,6 +486,7 @@ function setupTabs(data) {
   const edit = bindEditor(save);
   el('addEntry').onclick = () => edit(active === 3 ? 'event' : 'task');
   el('portrait').onclick = () => { tab(0); nav.children[0].focus(); };
+  /** 기록을 처음 불러오거나 실패한 조회를 재시도합니다. */
   async function load() {
     el('loadError').hidden = true;
     try {

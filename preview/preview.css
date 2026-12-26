@@ -350,10 +350,7 @@ progress::-moz-progress-bar {
 }
 
 
-/** @file 하단 탭, 과정 선택, 시간표, 과제와 채팅 말풍선입니다. */
-nav {
-  margin: 20px 0 12px;
-}
+/** @file 하단 탭, 과정 선택과 시간표 행의 모양을 정합니다. */
 nav button,
 #days button {
   flex: 1;
@@ -453,25 +450,9 @@ nav button[aria-pressed='true'] {
   font-size: 11px;
   margin-bottom: 3px;
 }
-#list > button,
-#list div p {
-  background: #daf4e9;
-  padding: 12px;
-  border-radius: 16px;
-  margin: 4px 4px 4px 0;
-  font-size: 14px;
-}
 #list p {
   line-height: 1.6;
   color: #55483f;
-}
-#list div p:first-child {
-  background: #ffedbe;
-  text-align: right;
-}
-
-nav button:last-child {
-  flex: 1.32;
 }
 
 /** @file 상점 아이콘과 대화상자, 반투명 배경입니다. */
@@ -541,10 +522,10 @@ nav button:last-child {
   }
 }
 
-/* 홈 밖에서는 미니룸을 원형 초상으로 줄여 목록에 공간을 내준다. */
+/** @file 원형 초상, 기록 목록, 저장 결과와 편집 창의 모양을 정합니다. */
 #compact:not([hidden]) {
   display: grid;
-  grid-template-columns: 1fr 82px 1fr;
+  grid-template-columns: 1fr 104px 1fr;
   place-items: center;
   margin: 15px 0 0;
   background: #fff0c6;
@@ -553,14 +534,13 @@ nav button:last-child {
   box-shadow: 0 4px #e1ceaf;
 }
 #portrait {
-  width: 82px;
-  height: 82px;
-  margin: -8px 0;
-  background: #ffedc6 url('../room.png') center 28% / 345% auto;
-  border: 2px solid #4c3932;
+  width: 104px;
+  height: 91px;
+  margin: -13px 0 -12px;
   border-radius: 50%;
-  box-shadow: 0 3px #d8bc87;
 }
+#portrait svg { display: block; width: 100%; height: 100%; }
+#portrait .head { filter: drop-shadow(0 12px 2px #562c2550); }
 #today { font-size: 13px; }
 #miniLevel { color: #246656; }
 nav {
@@ -605,6 +585,10 @@ button:disabled { opacity: .6; cursor: wait; }
   padding: 9px 12px;
   border-radius: 12px;
   margin: 10px 0;
+}
+#feedback.error:not(:empty) {
+  background: #fff0ed;
+  color: #982c21;
 }
 #list h3 { font-size: 15px; color: #246656; margin: 8px 0 0; }
 #list h3 button { min-height: 44px; text-align: left; width: 100%; }
@@ -655,3 +639,118 @@ button:disabled { opacity: .6; cursor: wait; }
   #editor { padding: 14px; }
 }
 
+/** @file 레트로 체험판에서만 미니룸과 학생 정보의 배치를 바꿉니다. */
+.retro body {
+  --ink: #492917;
+  --paper: #fff4d8;
+  --teal: #135856;
+  color: var(--ink);
+  background: radial-gradient(#b6926138 1px, transparent 1px) 0 0 / 7px 7px, #f4dfb9;
+}
+.retro .card, .retro #compact {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #9c6036, 0 6px 0 var(--ink);
+}
+.retro #front { display: block; }
+.retro #room {
+  aspect-ratio: 1;
+  border: 0;
+  border-bottom: 3px solid var(--ink);
+}
+.retro #avatar, .retro #portrait {
+  background: #ffdf9c url('./retro-room.webp') center / cover no-repeat;
+}
+.retro #avatar { height: 100%; inset: 0; }
+.retro #level, .retro #classLabel, .retro #openShop {
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  box-shadow: 0 3px var(--ink);
+}
+.retro #level, .retro #classLabel {
+  font: 900 16px/1.2 ui-monospace, monospace;
+  padding: 5px 10px;
+  height: auto;
+}
+.retro #classLabel {
+  inset: auto auto 9px 9px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.retro #openShop { position: absolute; top: 9px; right: 9px; }
+.retro .profile { padding: 0 14px 14px; }
+.retro #student {
+  min-height: 0;
+  margin: 0 -14px;
+  padding: 9px 14px;
+  color: #fffade;
+  background: var(--teal);
+  font-size: 18px;
+  gap: 8px;
+}
+.retro #student::before { content: '★'; color: #ffc756; }
+.retro #course {
+  font-size: clamp(11px, 3vw, 13px);
+  white-space: normal;
+  color: #634328;
+  margin: 9px 0;
+}
+.retro .abilities { border-top: 2px dashed #cfad79; padding-top: 3px; }
+.retro #flip { background: transparent; }
+.retro #bars { min-height: 0; }
+.retro #bars label {
+  display: grid;
+  grid-template-columns: 8em 1fr 2.2em;
+  align-items: center;
+  margin: 0 0 3px;
+  font-size: 12px;
+}
+.retro #bars b { grid-column: 3; text-align: right; }
+.retro progress {
+  grid-area: 1 / 2;
+  margin: 0;
+  height: 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+}
+.retro progress::-webkit-progress-value { border-radius: 0; }
+.retro nav {
+  margin: 18px 0;
+  background: #593423;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 2px;
+  gap: 1px;
+}
+.retro nav button { color: #fff5dc; border-radius: 7px; }
+.retro nav button[aria-pressed='true'] {
+  background: #ffbf52;
+  color: var(--ink);
+  border: 0;
+  box-shadow: inset 0 -4px #d77c36;
+}
+.retro #portrait {
+  width: 86px;
+  height: 86px;
+  margin: -9px 0;
+  background-size: 218%;
+  background-position: 50% 1%;
+  border: 3px solid var(--ink);
+}
+.retro #front.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: #291711dc;
+}
+.retro .expanded #room {
+  position: relative;
+  width: min(100vw, 100dvh, 900px);
+  border: 0;
+}
+.retro .expanded .profile { display: none; }
